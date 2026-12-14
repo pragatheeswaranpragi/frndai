@@ -1,0 +1,324 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user account preferences, 18+ confirmation, AI disclosure consent, and check-in controls.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the user."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name shown in greeting and settings."
+        },
+        "email": {
+          "type": "string",
+          "description": "Private user email address isolated to owner-only reads."
+        },
+        "ageConfirmed": {
+          "type": "boolean",
+          "description": "Whether the user confirmed they are 18 or older (FR-03)."
+        },
+        "aiDisclosureAccepted": {
+          "type": "boolean",
+          "description": "Whether the user acknowledged AI transparency and memory disclosure (FR-02)."
+        },
+        "proactiveCheckInsEnabled": {
+          "type": "boolean",
+          "description": "Global toggle for proactive companion greetings and event follow-ups (FR-21)."
+        },
+        "preferredLanguage": {
+          "type": "string",
+          "enum": ["TAMIL", "TELUGU", "KANNADA", "HINDI"],
+          "description": "Default regional language preference."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "ageConfirmed",
+        "aiDisclosureAccepted",
+        "proactiveCheckInsEnabled",
+        "preferredLanguage",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CompanionCharacter": {
+      "title": "CompanionCharacter",
+      "description": "User-defined AI companion persona with role, regional slang style, personality, and generated portrait.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner UID."
+        },
+        "name": {
+          "type": "string",
+          "description": "Character name (FR-05)."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["FATHER", "BROTHER", "GIRLFRIEND", "WIFE", "TEACHER", "FRIEND"],
+          "description": "Character relationship role (FR-04)."
+        },
+        "language": {
+          "type": "string",
+          "enum": ["TAMIL", "TELUGU", "KANNADA", "HINDI"],
+          "description": "Romanized regional language (FR-11)."
+        },
+        "slangStyle": {
+          "type": "string",
+          "description": "Specific regional slang flavor (FR-07, FR-14)."
+        },
+        "personality": {
+          "type": "string",
+          "description": "Personality traits and emotional tone (FR-06)."
+        },
+        "speakingStyle": {
+          "type": "string",
+          "description": "Way of speaking, catchphrases, and pacing (FR-06)."
+        },
+        "relationshipDetails": {
+          "type": "string",
+          "description": "Shared context and bond details (FR-06)."
+        },
+        "avatarBase64": {
+          "type": "string",
+          "description": "Compact JPEG Base64 AI-generated character portrait (FR-08)."
+        },
+        "portraitGenCount": {
+          "type": "integer",
+          "description": "Number of AI portrait generations used for this character (max 3)."
+        },
+        "checkInsEnabled": {
+          "type": "boolean",
+          "description": "Whether this character may initiate greetings or follow-ups (FR-21)."
+        },
+        "lastMessagePreview": {
+          "type": "string",
+          "description": "Short preview of the latest message in this chat."
+        },
+        "lastMessageAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest message."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "name",
+        "role",
+        "language",
+        "slangStyle",
+        "personality",
+        "speakingStyle",
+        "relationshipDetails",
+        "portraitGenCount",
+        "checkInsEnabled",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "A text message exchanged between the user and an AI companion character (FR-15).",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner UID."
+        },
+        "characterId": {
+          "type": "string",
+          "description": "Parent character document ID."
+        },
+        "sender": {
+          "type": "string",
+          "enum": ["USER", "CHARACTER", "SYSTEM"],
+          "description": "Message author type."
+        },
+        "text": {
+          "type": "string",
+          "description": "Message body."
+        },
+        "emotionTag": {
+          "type": "string",
+          "description": "Optional subtle emotional tone indicator."
+        },
+        "crisisTriggered": {
+          "type": "boolean",
+          "description": "Whether crisis safety support was triggered on this turn (FR-28, FR-29)."
+        },
+        "failed": {
+          "type": "boolean",
+          "description": "Whether this user message awaits reply retry (NFR-05)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "characterId",
+        "sender",
+        "text",
+        "crisisTriggered",
+        "failed",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserMemory": {
+      "title": "UserMemory",
+      "description": "User-controlled remembered detail, event, comfort preference, or approved sensitive note (FR-22 to FR-27).",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner UID."
+        },
+        "characterId": {
+          "type": "string",
+          "description": "Optional character ID scope (empty string means shared across companions)."
+        },
+        "characterName": {
+          "type": "string",
+          "description": "Optional character display name for filtering in Memory Vault."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["STYLE", "PEOPLE", "GOAL", "EVENT", "COMFORT", "AVOID", "SENSITIVE"],
+          "description": "Memory category."
+        },
+        "factText": {
+          "type": "string",
+          "description": "Plain factual wording of what the user shared, never a diagnostic label (FR-27)."
+        },
+        "sensitive": {
+          "type": "boolean",
+          "description": "Whether this memory is sensitive and required explicit permission (FR-25)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "characterId",
+        "characterName",
+        "category",
+        "factText",
+        "sensitive",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SafetyReport": {
+      "title": "SafetyReport",
+      "description": "In-app user report of a message or generated character portrait (FR-31).",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Reporter UID."
+        },
+        "targetType": {
+          "type": "string",
+          "enum": ["MESSAGE", "IMAGE"],
+          "description": "Whether the reported item is a message or character portrait."
+        },
+        "characterId": {
+          "type": "string",
+          "description": "Associated character ID."
+        },
+        "messageId": {
+          "type": "string",
+          "description": "Optional message ID when targetType is MESSAGE."
+        },
+        "reason": {
+          "type": "string",
+          "description": "Selected report reason category."
+        },
+        "details": {
+          "type": "string",
+          "description": "Optional additional user explanation."
+        },
+        "contentSnippet": {
+          "type": "string",
+          "description": "Optional short excerpt of reported content."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "targetType",
+        "characterId",
+        "reason",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-isolated user profile, age gate, AI disclosure consent, and global settings."
+    },
+    "/users/{userId}/characters/{characterId}": {
+      "schema": { "$ref": "#/entities/CompanionCharacter" },
+      "description": "User's custom AI companion characters."
+    },
+    "/users/{userId}/characters/{characterId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Persistent text chat history for each companion character."
+    },
+    "/users/{userId}/memories/{memoryId}": {
+      "schema": { "$ref": "#/entities/UserMemory" },
+      "description": "User-viewable, editable, and deletable companion memories and boundaries."
+    },
+    "/users/{userId}/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/SafetyReport" },
+      "description": "Safety reports filed by the user for messages or generated images."
+    }
+  }
+}

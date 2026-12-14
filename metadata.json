@@ -1,0 +1,6 @@
+{
+  "name": "frndAI",
+  "description": "frndAI personal AI companion app with custom characters, natural Tanglish, Tenglish, Kanglish and Hinglish slang, AI portraits, memory controls, and built-in crisis safety.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

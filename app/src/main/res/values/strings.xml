@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">frndAI</string>
+    <string name="app_tagline">Conversations that feel like home</string>
+    <string name="sign_in_with_google">Continue with Google</string>
+    <string name="ai_badge_label">AI Companion</string>
+    <string name="tab_companions">Companions</string>
+    <string name="tab_memories">Memories</string>
+    <string name="tab_safety">Safety &amp; You</string>
+    <string name="onboarding_title">Before your first chat</string>
+    <string name="onboarding_age_label">I confirm that I am 18 years or older</string>
+    <string name="onboarding_ai_label">I understand every character in frndAI is an AI, not a real person, and I control what it remembers</string>
+    <string name="onboarding_continue">Enter frndAI</string>
+    <string name="create_companion">New Companion</string>
+    <string name="edit_companion">Edit Companion</string>
+    <string name="chat_input_hint">Type in Tanglish, Tenglish, Kanglish, Hinglish…</string>
+    <string name="crisis_banner_title">You are not alone — real help is available right now</string>
+    <string name="report_content">Report</string>
+    <string name="delete_account">Delete Account &amp; All Data</string>
+</resources>
